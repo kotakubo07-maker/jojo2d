@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>JOJO GAME</title>
+<style>
+body { margin:0; overflow:hidden; }
+canvas { display:block; }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+
+let gameState="start";
+
+// ===== キャラ =====
+let player, enemy;
+let standType=null;
+let standOn=false;
+
+let keys={};
+let fists=[];
+let bombs=[];
+
+// 時止め
+let timeStop=false;
+let timeTimer=0;
+
+// メッセージ
+let message="";
+let messageTimer=0;
+
+// ===== 初期化 =====
+function reset(){
+player={x:100,y:300,vy:0,onGround:true,hp:100};
+enemy={x:700,y:300,hp:1000}; // 強化
+fists=[];
+bombs=[];
+timeStop=false;
+timeTimer=0;
+}
+
+// ===== ボタン =====
+const centerX = canvas.width/2-100;
+const buttons=[
+{name:"world",text:"ザ・ワールド",x:centerX,y:200},
+{name:"star",text:"スタープラチナ",x:centerX,y:260},
+{name:"chariot",text:"シルバーチャリオッツ",x:centerX,y:320},
+{name:"killer",text:"キラークイーン",x:centerX,y:380},
+{name:"king",text:"キング・クリムゾン",x:centerX,y:440}
+];
+
+// 入力
+document.addEventListener("keydown",e=>{
+keys[e.key]=true;
+
+if(gameState==="start"&&e.key==="Enter") gameState="select";
+
+if(gameState==="play"&&e.key==="x"){
+standOn=!standOn;
+if(standOn){
+message=getStandName()+"！";
+messageTimer=60;
+}
+}
+
+// 時止め
+if(gameState==="play"&&e.key==="
